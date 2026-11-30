@@ -10,6 +10,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.Modifier
+import androidx.core.view.WindowCompat
 import com.example.incivisme.ui.auth.AuthScreen
 import com.example.incivisme.ui.theme.IncivismeTheme
 
@@ -18,6 +19,8 @@ import com.example.incivisme.ui.theme.IncivismeTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        WindowCompat.getInsetsController(window, window.decorView)
+            .isAppearanceLightStatusBars = true
         enableEdgeToEdge()
         setContent {
             IncivismeTheme {

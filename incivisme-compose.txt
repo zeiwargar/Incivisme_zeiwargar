@@ -1,0 +1,6 @@
+login: incivisme
+pass: incivisme-compose
+
+project_URL: https://eonfirleazzwhhyokszv.supabase.co/rest/v1/
+supabase url: https://eonfirleazzwhhyokszv.supabase.co
+Publishable key: sb_publishable_uqhr4wSwYjfnI3QhHmPhTQ_wmmNVbKC
