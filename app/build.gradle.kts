@@ -75,5 +75,10 @@ dependencies {
     // Client HTTP Ktor (mateixa versió que utilitza supabase-kt 3.2.4)
     implementation("io.ktor:ktor-client-okhttp:3.3.0")
 
+    //viewmodel
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
+
+
 
 }

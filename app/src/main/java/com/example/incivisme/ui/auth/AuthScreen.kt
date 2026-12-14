@@ -13,11 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.example.incivisme.ui.IncivismeViewModel
 
 @Composable
-fun AuthScreen(modifier: Modifier = Modifier) {
-    var email by remember { mutableStateOf("") }
-    var contrasenya by remember { mutableStateOf("") }
+fun AuthScreen(
+    viewModel: IncivismeViewModel,
+    modifier: Modifier = Modifier) {
 
     Column(
         modifier = modifier.fillMaxSize().padding(24.dp),
@@ -32,8 +33,8 @@ fun AuthScreen(modifier: Modifier = Modifier) {
             Modifier.height(32.dp)
         )
         OutlinedTextField(
-            value = email,
-            onValueChange = { email = it },
+            value = viewModel.email,
+            onValueChange = { viewModel.email = it },
             label = { Text("Correu electrònic") },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
@@ -41,8 +42,8 @@ fun AuthScreen(modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.height(16.dp))
         OutlinedTextField(
-            value = contrasenya,
-            onValueChange = { contrasenya = it },
+            value = viewModel.contrasenya,
+            onValueChange = { viewModel.contrasenya = it },
             label = { Text("Contrasenya") },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
@@ -50,22 +51,19 @@ fun AuthScreen(modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(24.dp))
-        Row(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            Button(
-                onClick = {},
-                modifier = Modifier.weight(1f))
-            {
-                Text("Entrar")
-            }
-            OutlinedButton(
-                onClick = {},
-                modifier = Modifier.weight(1f))
-            {
-                Text("Registrar-se")
+        if (viewModel.autenticant) {
+            CircularProgressIndicator()
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Button(onClick = { viewModel.autenticar(registrar = false) }, modifier = Modifier.weight(1f)) {
+                    Text("Entrar")
+                }
+                OutlinedButton(onClick = { viewModel.autenticar(registrar = true) }, modifier = Modifier.weight(1f)) {
+                    Text("Registrar-se")
+                }
             }
         }
+        viewModel.errorAuth?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        viewModel.missatgeAuth?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
     }
 }
