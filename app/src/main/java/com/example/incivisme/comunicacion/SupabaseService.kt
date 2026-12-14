@@ -1,14 +1,14 @@
 package com.example.incivisme.comunicacion
 
-import com.example.incivisme.BuildConfig
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.auth.Auth
 
 object SupabaseService {
     val client = createSupabaseClient(
-        supabaseUrl = BuildConfig.SUPABASE_URL,
-        supabaseKey = BuildConfig.SUPABASE_KEY
+        supabaseUrl = "https://wsbvzutdbxmtrypotdzr.supabase.co", //no me funciona con BuildConfig.SUPABASE_URL
+        supabaseKey = "sb_publishable_iXRYjFTB_DiqRUSfWTzSoQ_dtmhg-fh" // no me funciona con BuildConfig.SUPABASE_KEY
     ) {
         install(Auth)
     }
 }
+
