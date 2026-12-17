@@ -51,7 +51,9 @@ fun IncivismeApp() {
             }
         ) { innerPadding ->
             when (viewModel.pantalla) {
-                "mapa" -> IncivismeMapScreen(Modifier.padding(innerPadding))
+                "mapa" -> IncivismeMapScreen(
+                    viewModel = viewModel,
+                    Modifier.padding(innerPadding))
                 "incidencies" -> Text("En 4.5 construirem la llista d'incidències.")
                 else -> Text("En 4.4 provarem la càmera.")
             }

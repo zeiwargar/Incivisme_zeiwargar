@@ -83,8 +83,4 @@ dependencies {
     //mapas maplibre
     implementation("org.maplibre.compose:maplibre-compose:0.20.0")
     runtimeOnly("org.maplibre.compose:maplibre-compose-runtime-opengl-android:0.20.0")
-
-
-
-
 }

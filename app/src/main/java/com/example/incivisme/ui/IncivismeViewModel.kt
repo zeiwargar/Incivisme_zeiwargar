@@ -10,6 +10,7 @@ import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.builtin.Email
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import org.maplibre.spatialk.geojson.Position
 
 class IncivismeViewModel : ViewModel() {
     private val auth = SupabaseService.client.auth
@@ -27,6 +28,13 @@ class IncivismeViewModel : ViewModel() {
 
     var pantalla by mutableStateOf("mapa")
         private set
+
+    var coordenades by mutableStateOf<Position?>(null)
+        private set
+
+    fun seleccionarPunt(punt: Position) {
+        coordenades = punt
+    }
 
     fun canviarPantalla(novaPantalla: String) {
         pantalla = novaPantalla
