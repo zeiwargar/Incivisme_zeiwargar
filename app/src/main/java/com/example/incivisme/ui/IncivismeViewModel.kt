@@ -25,6 +25,13 @@ class IncivismeViewModel : ViewModel() {
     var missatgeAuth by mutableStateOf<String?>(null)
         private set
 
+    var pantalla by mutableStateOf("mapa")
+        private set
+
+    fun canviarPantalla(novaPantalla: String) {
+        pantalla = novaPantalla
+    }
+
 
     fun autenticar(registrar: Boolean) {
         if (autenticant) return

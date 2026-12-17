@@ -13,6 +13,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.Modifier
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.incivisme.ui.IncivismeApp
 import com.example.incivisme.ui.IncivismeViewModel
 import com.example.incivisme.ui.auth.AuthScreen
 import com.example.incivisme.ui.theme.IncivismeTheme
@@ -27,20 +28,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MaterialTheme {
-                val viewModel: IncivismeViewModel = viewModel()
-                Scaffold(
-                    topBar = { TopAppBar(title = { Text("Incivisme Ciutadà") }) }
-                ) { innerPadding ->
-                    if (viewModel.sessioIniciada) {
-                        Text("Sessió iniciada", modifier = Modifier.padding(innerPadding))
-                    } else {
-                        AuthScreen(viewModel, modifier = Modifier.padding(innerPadding))
-                    }
-                }
+                IncivismeApp()
             }
         }
     }
 }
+
 
 
 
